@@ -1,0 +1,11 @@
+*
+!package.json
+!bun.lock
+!src/
+!src/**
+!scripts/
+!scripts/**
+!fixtures/
+!fixtures/**
+!migrations/
+!migrations/**

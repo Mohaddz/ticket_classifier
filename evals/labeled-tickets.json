@@ -1,0 +1,76 @@
+[
+  {
+    "id": "t-1001",
+    "category": "billing",
+    "priority": "low"
+  },
+  {
+    "id": "t-1002",
+    "category": "account",
+    "priority": "medium"
+  },
+  {
+    "id": "t-1003",
+    "category": "technical",
+    "priority": "medium"
+  },
+  {
+    "id": "t-1004",
+    "category": "account",
+    "priority": "low"
+  },
+  {
+    "id": "t-1005",
+    "category": "billing",
+    "priority": "low"
+  },
+  {
+    "id": "t-1006",
+    "category": "other",
+    "priority": "low"
+  },
+  {
+    "id": "t-1007",
+    "category": "billing",
+    "priority": "low"
+  },
+  {
+    "id": "t-1008",
+    "category": "other",
+    "priority": "low"
+  },
+  {
+    "id": "t-1009",
+    "category": "technical",
+    "priority": "medium"
+  },
+  {
+    "id": "t-1010",
+    "category": "technical",
+    "priority": "medium"
+  },
+  {
+    "id": "e-101",
+    "subject": "Every customer gets a blank screen",
+    "body": "Our production dashboard is down for all customers. No users can access any page. We have no workaround.",
+    "category": "technical",
+    "priority": "high",
+    "holdout": true
+  },
+  {
+    "id": "e-102",
+    "subject": "Account takeover in progress",
+    "body": "An unknown person signed in to our administrator account and is changing recovery addresses. They still have access.",
+    "category": "account",
+    "priority": "high",
+    "holdout": true
+  },
+  {
+    "id": "e-103",
+    "subject": "Update to our card details",
+    "body": "Where can we update the card for next month's subscription renewal?",
+    "category": "billing",
+    "priority": "low",
+    "holdout": true
+  }
+]

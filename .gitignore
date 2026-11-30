@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.tmp/
+models/
+__pycache__/
+.deepeval/
+eval-report.json
+eval-report.cases.jsonl

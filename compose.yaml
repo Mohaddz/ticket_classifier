@@ -1,0 +1,63 @@
+x-app: &app
+  image: loura-ticket-service:local
+
+x-database-env: &database-env
+  DATABASE_URL: ${DATABASE_URL:-postgresql://loura:loura@db:5432/loura}
+
+services:
+  db:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_USER: loura
+      POSTGRES_PASSWORD: loura
+      POSTGRES_DB: loura
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loura -d loura"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    <<: *app
+    command: ["bun", "scripts/migrate.ts"]
+    environment: *database-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    build: .
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    environment:
+      <<: *database-env
+      SUBMISSION_RATE_LIMIT_PER_MINUTE: ${SUBMISSION_RATE_LIMIT_PER_MINUTE:-30}
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const result = await fetch('http://127.0.0.1:3000/tickets?limit=1'); if (!result.ok) process.exit(1);"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["bun", "src/worker/main.ts"]
+    environment:
+      <<: *database-env
+      CLASSIFIER_MODE: ${CLASSIFIER_MODE:-local}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-1}
+      CLASSIFICATION_TIMEOUT_SECONDS: ${CLASSIFICATION_TIMEOUT_SECONDS:-60}
+      BULLMQ_LOCK_DURATION_MS: ${BULLMQ_LOCK_DURATION_MS:-90000}
+    stop_grace_period: 75s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:

@@ -1,0 +1,8 @@
+services:
+  worker:
+    command: ["bun", "tests/integration/shutdown-worker.ts"]
+    environment:
+      SHUTDOWN_GATES_DIR: /gates
+    volumes:
+      - ./tests:/app/tests:ro
+      - ${SHUTDOWN_GATES_DIR}:/gates

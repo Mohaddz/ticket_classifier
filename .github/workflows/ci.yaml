@@ -1,0 +1,50 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.7-bookworm
+        env:
+          POSTGRES_USER: loura
+          POSTGRES_PASSWORD: loura
+          POSTGRES_DB: loura
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U loura -d loura"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      TEST_DATABASE_URL: postgresql://loura:loura@127.0.0.1:5432/loura
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+      - uses: astral-sh/setup-uv@v7
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun test
+      - run: bun run test:integration
+      - run: bun run model:prepare
+      - run: bun run eval
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: local-eval
+          path: |
+            eval-report.json
+            eval-report.cases.jsonl
+
+  shutdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+      - run: docker compose build api
+      - run: bun run test:shutdown
