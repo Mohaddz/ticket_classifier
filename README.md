@@ -4,15 +4,19 @@ A Fastify API accepts support tickets. A separate Bun worker classifies them asy
 
 ## Run
 
-With Docker Compose available, run these commands from Bash on Linux or WSL.
+Run these commands from Bash on Linux or WSL. The stack commands use Docker Compose. Evals use Bun and uv.
 
-```sh
-bash loura.sh up
-```
-
-`up` starts the API, worker, and database and prints the Swagger UI URL. Load sample tickets with `bash loura.sh samples`. Stop the stack gracefully with `bash loura.sh stop`.
-
-Use `bash loura.sh status` to see the services or `bash loura.sh logs worker` to follow the worker logs.
+| Command | What it does |
+| --- | --- |
+| `bash loura.sh up` | Build and start the API, worker, and database. Prints the Swagger UI URL. |
+| `bash loura.sh stop` | Stop the stack gracefully. |
+| `bash loura.sh status` | Show container status. |
+| `bash loura.sh logs` | Follow logs for the whole stack. |
+| `bash loura.sh logs worker` | Follow one service's logs. Replace `worker` with another service name as needed. |
+| `bash loura.sh samples` | Submit the sample tickets. |
+| `bash loura.sh eval` | Run the local evaluation. |
+| `bash loura.sh eval --help` | List evaluation options. |
+| `bash loura.sh help` | Show the command reference. |
 
 The image bundles XtremeDistil for local classification. Local mode returns a fixed summary. For ticket-specific summaries, set `CLASSIFIER_MODE=live` and `OPENROUTER_API_KEY` in `.env`, then run `bash loura.sh up`. Live mode uses Groundhog for labels and Liquid for the summary.
 
