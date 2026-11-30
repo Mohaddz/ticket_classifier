@@ -11,7 +11,7 @@ Usage: bash loura.sh COMMAND [OPTIONS]
   stop               Gracefully stop the stack
   status             Show container status
   logs [SERVICE...]  Follow service logs
-  samples            Submit the sample tickets
+  samples [--count N]  Submit up to 300 randomized tickets (default: 10)
   eval [OPTIONS]     Run the evaluation suite
 
 Examples:
@@ -61,7 +61,7 @@ if (($#)); then
 fi
 
 case "$action" in
-  up|stop|status|samples)
+  up|stop|status)
     if (($#)); then
       printf 'The %s command takes no arguments.\n' "$action" >&2
       exit 2
@@ -88,7 +88,7 @@ case "$action" in
     exec docker compose logs --follow "$@"
     ;;
   samples)
-    exec docker compose exec -T api bun run load:samples
+    exec docker compose exec -T api bun run load:samples "$@"
     ;;
   eval)
     run_eval "$@"

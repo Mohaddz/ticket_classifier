@@ -149,8 +149,9 @@ Build one app image from one Dockerfile and run it with different commands. The 
 | --- | --- | --- |
 | `db` | `postgres:18.7-bookworm` | Persist data in a named volume at `/var/lib/postgresql`. Use `pg_isready` as the health check. |
 | `migrate` | Shared app image, `bun run db:migrate` | Waits for healthy Postgres, applies pending app and BullMQ migrations, and exits. |
-| `api` | Shared app image, `bun run api` | Waits for a successful migration. Listens on port 3000 and publishes it to localhost for the demo. |
-| `worker` | Shared app image, `bun src/worker/main.ts` in exec form | Waits for a successful migration. Runs the outbox publisher and BullMQ worker against Postgres on the Compose network. Uses `stop_grace_period: 75s`. |
+| `seed` | Shared app image, `bun scripts/seed-sample-tickets.ts` | Adds the 50 bundled tickets after migration. Existing IDs reuse their original runs. |
+| `api` | Shared app image, `bun run api` | Waits for startup seeding. Listens on port 3000 and publishes it to localhost for the demo. |
+| `worker` | Shared app image, `bun src/worker/main.ts` in exec form | Waits for startup seeding. Runs the outbox publisher and BullMQ worker against Postgres on the Compose network. Uses `stop_grace_period: 75s`. |
 
 Locally, build the shared image with `docker compose build api` and start with `docker compose up --no-build`. Both application containers and the one-shot migration reuse that image. [Postgres image](https://hub.docker.com/_/postgres) · [Docker Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/)
 
@@ -165,6 +166,7 @@ For hosted deployment, publish the same tagged image to both services. Run migra
 | `WORKER_CONCURRENCY` | Worker | `1` |
 | `CLASSIFICATION_TIMEOUT_SECONDS`, `BULLMQ_LOCK_DURATION_MS` | Worker | `60`, `90000` |
 | `SUBMISSION_RATE_LIMIT_PER_MINUTE` | API | `30` for the demo |
+| `SEED_SAMPLE_TICKETS` | Compose seed service | `true` |
 
 Log ticket ID, run ID, attempt, classifier mode, duration, and outcome. Keep raw ticket text out of routine logs. Monitor unpublished outbox depth and age, BullMQ queue depth and wait time, terminal failures, and classification duration. Scale workers when jobs keep waiting and provider error rates are stable. Scale the API based on request traffic and response latency. Start with one instance of each and set scaling thresholds after collecting baseline measurements. [BullMQ queue getters](https://docs.bullmq.io/guide/jobs/getters)
 
@@ -172,7 +174,7 @@ Log ticket ID, run ID, attempt, classifier mode, duration, and outcome. Keep raw
 
 ### Service checks
 
-- Load every appendix ticket through `POST /tickets`, including the blank subject. Keep a seed script usable from a clean checkout.
+- Seed all 50 fixtures, including the original tickets and the blank subject, when Compose starts. Verify that restarting reuses their IDs. Submit randomized samples with fresh IDs through `POST /tickets` to exercise the API under load.
 - Submit the same ID concurrently and verify one ticket row, one outbox row, and one BullMQ job after publication. Force the outbox insert to fail and confirm the ticket insert rolls back.
 - Stop a publisher after `Queue.add()` succeeds and before it records publication. Run another publisher after the lease expires and verify it reuses the same job ID, including the case where the job has already finished.
 - Run two worker instances against the same queue. Verify they claim distinct jobs and that an older attempt or run cannot overwrite a newer result. Verify a result committed before a crash is reused if BullMQ redelivers the job.
@@ -260,6 +262,8 @@ loura/
 ├── scripts/
 │   ├── migrate.ts
 │   ├── reclassify.ts
+│   ├── sample-fixtures.ts
+│   ├── seed-sample-tickets.ts
 │   └── load-sample-tickets.ts
 ├── fixtures/
 │   └── sample-tickets.json

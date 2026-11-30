@@ -48,5 +48,205 @@
     "id": "t-1010",
     "subject": "Re: Re: Re: still broken",
     "body": "See below.\n> On Monday you wrote: we have fixed the issue.\nIt is not fixed. Same error. Error code E_TIMEOUT when uploading anything over 20MB."
+  },
+  {
+    "id": "t-1011",
+    "subject": "Annual renewal after cancellation",
+    "body": "Our annual plan renewed yesterday even though I cancelled it last week. Can you check the charge and reverse the renewal?"
+  },
+  {
+    "id": "t-1012",
+    "subject": "Export button stays disabled",
+    "body": "I selected the date range on the reports page, but the Export button stays gray. I can still view the report in the browser."
+  },
+  {
+    "id": "t-1013",
+    "subject": "Invite a second admin",
+    "body": "I need to give our operations lead admin access to our workspace. Where can I send the invitation?"
+  },
+  {
+    "id": "t-1014",
+    "subject": "Keyboard shortcuts reference",
+    "body": "Is there a page that lists the keyboard shortcuts? I could use a quick reference while onboarding."
+  },
+  {
+    "id": "t-1015",
+    "subject": "Payment made but invoice overdue",
+    "body": "Our bank transfer cleared on Tuesday, but the invoice still shows overdue in the portal. Can you reconcile it?"
+  },
+  {
+    "id": "t-1016",
+    "subject": "Production API unavailable",
+    "body": "Our application is returning errors for every checkout because all requests to your API time out. Customers are unable to purchase and we have no workaround."
+  },
+  {
+    "id": "t-1017",
+    "subject": "Former employee still has access",
+    "body": "A departed teammate is signing in using an old session even though we removed their role. Please help us revoke their access immediately."
+  },
+  {
+    "id": "t-1018",
+    "subject": "Request for a calendar view",
+    "body": "Could you add a calendar view for scheduled reports? The current list works, but a calendar would help us plan."
+  },
+  {
+    "id": "t-1019",
+    "subject": "Where to download receipts",
+    "body": "My finance team needs receipts for the last three payments. Where can I download them?"
+  },
+  {
+    "id": "t-1020",
+    "subject": "Webhook events arriving twice",
+    "body": "We receive two webhook deliveries with the same event ID for every status update. Our integration is now creating duplicate tasks."
+  },
+  {
+    "id": "t-1021",
+    "subject": "Can't receive the verification email",
+    "body": "I changed my email address and the verification message hasn't arrived. I've checked spam and tried resending it."
+  },
+  {
+    "id": "t-1022",
+    "subject": "Supported spreadsheet formats",
+    "body": "Do you have a list of spreadsheet formats your importer supports? We're collecting files from several teams."
+  },
+  {
+    "id": "t-1023",
+    "subject": "Charged in an unexpected currency",
+    "body": "The checkout page displayed EUR, but the charge appeared in USD. Can you explain the currency conversion on this invoice?"
+  },
+  {
+    "id": "t-1024",
+    "subject": "Mobile app crashes on launch",
+    "body": "The Android app closes immediately after the splash screen since the latest update. The web app still works."
+  },
+  {
+    "id": "t-1025",
+    "subject": "Transfer workspace ownership",
+    "body": "Our current owner is leaving and I'd like to transfer ownership to another admin before their last day."
+  },
+  {
+    "id": "t-1026",
+    "subject": "Training material for new teammates",
+    "body": "We are rolling this out to a new team next week. Is there a short tutorial we can share?"
+  },
+  {
+    "id": "t-1027",
+    "subject": "Discount missing from invoice",
+    "body": "We agreed on a ten percent renewal discount, but the invoice shows the full price. Please check whether the discount was applied."
+  },
+  {
+    "id": "t-1028",
+    "subject": "Search results stop after page one",
+    "body": "The first page of results loads, but selecting page two always shows an empty list even when there are more results."
+  },
+  {
+    "id": "t-1029",
+    "subject": "Recover a workspace after losing MFA device",
+    "body": "My authenticator phone was replaced. I'm the only workspace admin and need to recover access using a different verification method."
+  },
+  {
+    "id": "t-1030",
+    "subject": "Question about upcoming releases",
+    "body": "Where can I see the release notes and upcoming changes? We need to plan our team training."
+  },
+  {
+    "id": "t-1031",
+    "subject": "Refund still missing",
+    "body": "Support confirmed a refund two weeks ago, but it hasn't appeared on my statement. Can you check its status?"
+  },
+  {
+    "id": "t-1032",
+    "subject": "Uploads fail above 5 MB",
+    "body": "Every PDF larger than 5 MB fails with a timeout. Smaller PDFs upload normally. This blocks our daily batch of documents."
+  },
+  {
+    "id": "t-1033",
+    "subject": "SAML users stuck at sign-in",
+    "body": "After changing our identity provider certificate, everyone using SSO receives an invalid signature error. Local admin login still works."
+  },
+  {
+    "id": "t-1034",
+    "subject": "Bulk editing feature request",
+    "body": "It would save time if we could apply a tag to several records at once. Today I'm editing them one by one."
+  },
+  {
+    "id": "t-1035",
+    "subject": "Tax ID on future invoices",
+    "body": "Can I add our company's VAT number so it appears on future invoices?"
+  },
+  {
+    "id": "t-1036",
+    "subject": "Scheduled report not delivered",
+    "body": "Our scheduled daily report has stopped emailing recipients. Running the same report manually still produces the expected file."
+  },
+  {
+    "id": "t-1037",
+    "subject": "Unknown admin sign-in and recovery change",
+    "body": "We received an alert for an admin login from an unfamiliar location, and the recovery email was changed afterward. Please help us secure the workspace."
+  },
+  {
+    "id": "t-1038",
+    "subject": "Ask about data retention",
+    "body": "How long are deleted projects retained before they're removed permanently? I'm updating our internal policy."
+  },
+  {
+    "id": "t-1039",
+    "subject": "Plan upgrade charged twice",
+    "body": "We upgraded from Starter to Team and saw two upgrade charges on the same day. We only intended to upgrade once."
+  },
+  {
+    "id": "t-1040",
+    "subject": "Dashboard numbers don't match CSV",
+    "body": "The dashboard shows 42 completed orders for yesterday, while the exported CSV contains 38. Both are filtered to the same timezone."
+  },
+  {
+    "id": "t-1041",
+    "subject": "Remove an outdated phone number",
+    "body": "The account still has my previous phone number for recovery. Where can I update it?"
+  },
+  {
+    "id": "t-1042",
+    "subject": "Can we use a custom report logo?",
+    "body": "I'd like reports we share with customers to show our own logo. Is that supported or on the roadmap?"
+  },
+  {
+    "id": "t-1043",
+    "subject": "Update our billing contact",
+    "body": "Our accountant left the company. How do we change the email address that receives invoices?"
+  },
+  {
+    "id": "t-1044",
+    "subject": "Public status page shows green during outage",
+    "body": "All our production webhooks stopped arriving an hour ago and orders are backing up. The status page currently reports everything healthy."
+  },
+  {
+    "id": "t-1045",
+    "subject": "Invitation link says expired immediately",
+    "body": "A teammate gets an expired invitation message even when opening a new link within a minute. We tried sending it to the same address twice."
+  },
+  {
+    "id": "t-1046",
+    "subject": "Request for translated help articles",
+    "body": "Do you have French help articles for our support team? English documentation works for our admins."
+  },
+  {
+    "id": "t-1047",
+    "subject": "Credit balance missing after plan change",
+    "body": "We had a credit balance before switching plans. It disappeared after the switch and the upcoming invoice now shows the full amount."
+  },
+  {
+    "id": "t-1048",
+    "subject": "Import row count stuck at zero",
+    "body": "The CSV import finishes with zero imported rows even though the preview shows the data. No validation errors are displayed."
+  },
+  {
+    "id": "t-1049",
+    "subject": "Delete a personal account",
+    "body": "I no longer use the product and want to delete my personal account. What steps do I need to follow?"
+  },
+  {
+    "id": "t-1050",
+    "subject": "Feedback on the latest dashboard layout",
+    "body": "The new layout takes up more horizontal space on my laptop. Could you provide a compact mode?"
   }
 ]

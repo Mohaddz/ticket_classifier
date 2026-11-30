@@ -12,7 +12,7 @@ await chmod(gates, 0o777);
 const prefix = ["docker", "compose", "-p", project, "-f", "compose.yaml", "-f", "tests/integration/compose.shutdown.yaml"];
 const env = {
   ...process.env, API_PORT: "0", DATABASE_URL: "postgresql://loura:loura@db:5432/loura",
-  CLASSIFIER_MODE: "local", OPENROUTER_API_KEY: "", SHUTDOWN_GATES_DIR: gates,
+  CLASSIFIER_MODE: "local", SEED_SAMPLE_TICKETS: "false", OPENROUTER_API_KEY: "", SHUTDOWN_GATES_DIR: gates,
 };
 
 async function compose(...args: string[]): Promise<string> {

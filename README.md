@@ -13,12 +13,18 @@ Run these commands from Bash on Linux or WSL. The stack commands use Docker Comp
 | `bash loura.sh status` | Show container status. |
 | `bash loura.sh logs` | Follow logs for the whole stack. |
 | `bash loura.sh logs worker` | Follow one service's logs. Replace `worker` with another service name as needed. |
-| `bash loura.sh samples` | Submit the sample tickets. |
+| `bash loura.sh samples --count 50` | Submit randomized tickets through the API. Omit `--count` for 10. |
 | `bash loura.sh eval` | Run the local evaluation. |
 | `bash loura.sh eval --help` | List evaluation options. |
 | `bash loura.sh help` | Show the command reference. |
 
 The image bundles XtremeDistil for local classification. Local mode returns a fixed summary. For ticket-specific summaries, set `CLASSIFIER_MODE=live` and `OPENROUTER_API_KEY` in `.env`, then run `bash loura.sh up`. Live mode uses Groundhog for labels and Liquid for the summary.
+
+### Sample tickets
+
+The stack seeds 50 sample tickets on startup, including the original 10. Their IDs stay the same across restarts. Set `SEED_SAMPLE_TICKETS=false` in `.env` to skip seeding.
+
+`bash loura.sh samples --count 300` runs a load test against `POST /tickets`. Each submission picks content from the 50 samples and gets a fresh ID. The script accepts 1–300 tickets and waits when the API returns `429`. The default API limit is 30 submissions per minute per IP. Set `SUBMISSION_RATE_LIMIT_PER_MINUTE=300` before starting the stack for a 300-ticket burst.
 
 ## API
 

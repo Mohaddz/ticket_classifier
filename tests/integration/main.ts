@@ -167,7 +167,21 @@ async function main(): Promise<void> {
   assert.equal(await requeueStaleBatch(db, classifierVersion + 1, 1), 1);
   assert.equal(await requeueStaleBatch(db, classifierVersion + 1, 1), 0);
   assert.equal(await countStale(db, classifierVersion + 1), 0);
-  console.log("API, transactions, duplicate delivery, concurrency, retries, and reclassification passed");
+  const seed = async () => {
+    const child = Bun.spawn([process.execPath, "scripts/seed-sample-tickets.ts"], {
+      env: { ...process.env, DATABASE_URL: url.toString(), SEED_SAMPLE_TICKETS: "true" },
+      stdout: "pipe", stderr: "inherit",
+    });
+    const output = await new Response(child.stdout).text();
+    assert.equal(await child.exited, 0);
+    return JSON.parse(output);
+  };
+  assert.deepEqual(await seed(), { added: 50, existing: 0 });
+  const seededRun = await runFor("t-1008");
+  assert.equal((await getTicket(db, "t-1008"))?.subject, "");
+  assert.deepEqual(await seed(), { added: 0, existing: 50 });
+  assert.deepEqual(await runFor("t-1008"), seededRun);
+  console.log("API, transactions, duplicate delivery, concurrency, retries, reclassification, and sample seeding passed");
   releaseTogether();
 }
 
